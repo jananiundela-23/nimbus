@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nimbus | Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Live conditions</p>
+            <h1>Nimbus</h1>
+          </div>
+        </div>
+        <p class="subtitle">Search any city for real-time weather.</p>
+      </header>
+
+      <form class="search" id="search-form" autocomplete="off">
+        <label class="sr-only" for="city-input">City name</label>
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M10.5 3a7.5 7.5 0 0 1 5.9 12.12l3.74 3.74a1 1 0 0 1-1.42 1.42l-3.74-3.74A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"
+            />
+          </svg>
+          <input
+            id="city-input"
+            type="text"
+            name="city"
+            placeholder="Search city — e.g. Tokyo, London, Mumbai"
+            required
+            maxlength="80"
+          />
+        </div>
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="card weather-card is-hidden" id="weather-card">
+        <div class="weather-main">
+          <div class="location">
+            <h2 id="city-name">—</h2>
+            <p id="local-time">—</p>
+          </div>
+          <div class="temp-block">
+            <img id="weather-icon" alt="" width="120" height="120" />
+            <p class="temp"><span id="temperature">—</span><span class="unit">°C</span></p>
+            <p class="condition" id="condition">—</p>
+          </div>
+        </div>
+
+        <ul class="metrics">
+          <li>
+            <span class="metric-label">Feels like</span>
+            <strong id="feels-like">—</strong>
+          </li>
+          <li>
+            <span class="metric-label">Humidity</span>
+            <strong id="humidity">—</strong>
+          </li>
+          <li>
+            <span class="metric-label">Wind</span>
+            <strong id="wind">—</strong>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
